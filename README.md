@@ -16,7 +16,9 @@ Twice a day (05:17 and 17:17 UTC), [`heal.yml`](.github/workflows/heal.yml) runs
 each domain at its root:
 
 - **It redirects to another domain of the same site** (`new9.hdhub4u.cl` → `new10.hdhub4u.cl`):
-  that is the new domain. `domains.json` is updated and committed.
+  that is the new domain. `domains.json` is updated and committed. A site's domain can spell its
+  name another way (`vegamoviez.im` for `vegamovies`): `heal.mjs` lists those. MovieHawk's engine
+  (`engine/urls.js`) has to know a spelling, deployed, before it is added there.
 - **It answers**: nothing changes.
 - **It does not answer, or redirects elsewhere**: no new domain can be known. The issue
   "Domains that do not answer" is opened (or updated), and closed when every domain answers

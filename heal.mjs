@@ -17,8 +17,15 @@ const FILE = new URL('./domains.json', import.meta.url);
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const TIMEOUT_MS = 20_000;
 
-// "new10.hdhub4u.cl" is a domain of hdhub4u: one of its labels is the site's.
-const isDomainOf = (hostname, label) => hostname.split('.').includes(label);
+// Other spellings a site's domain has taken. MovieHawk's engine knows them too (moviehawk,
+// engine/urls.js): a spelling is deployed there before it goes here.
+const SPELLINGS = new Map([['vegamovies', ['vegamoviez']]]);
+
+// "new10.hdhub4u.cl" is a domain of hdhub4u: one of its labels is the site's, or a spelling of it.
+const isDomainOf = (hostname, label) => {
+  const labels = hostname.split('.');
+  return [label, ...(SPELLINGS.get(label) ?? [])].some((spelling) => labels.includes(spelling));
+};
 
 /**
  * @param {string} label - The site, "hdhub4u".
